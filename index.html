@@ -1,344 +1,918 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>AI 极速配 - 移动适配版</title>
+<style>
+    :root {
+        --primary: #2b7ce9;
+        --bg-body: #f0f2f5;
+        --panel: #ffffff;
+        --text-main: #333333;
+        --text-sub: #888888;
+        --border: #e4e7ed;
+        --ai-color: #7c3aed;
+        --human-color: #059669;
+        --wheel-size: 270px;
+    }
 
-  
-  <title>Calvin&#39;s notes</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <meta name="description" content="记录生活和工作">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Calvin&#39;s notes">
-<meta property="og:url" content="http://www.qiwenke.com/index.html">
-<meta property="og:site_name" content="Calvin&#39;s notes">
-<meta property="og:description" content="记录生活和工作">
-<meta property="og:locale" content="zh_CN">
-<meta property="article:author" content="Calvin">
-<meta name="twitter:card" content="summary">
-  
-    <link rel="alternate" href="/atom.xml" title="Calvin&#39;s notes" type="application/atom+xml">
-  
-  
-    <link rel="icon" href="/favicon.ico">
-  
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg-body); color: var(--text-main); height: 100vh; display: flex; flex-direction: column; overflow: hidden; font-size: 13px; }
 
-  
-<link rel="stylesheet" href="/css/style.css">
-
-  
-<meta name="generator" content="Hexo 4.2.0"></head>
-
-<body><div class="site-column site-column-index">
-    <header class="site-header">
-  <h1 class="home-link">
-    <a href="/" class="Quentin">
-      <span>Calvin&#39;s notes</span>
-    </a>
-  </h1>
-  <div class="menus-container">
-      <ul class="menus-list">
-        
-          <li><a href="/archives" class="iconfont icon-code"></a></li>
-        
-          <li><a href="/archives" class="iconfont icon-category"></a></li>
-        
-      </ul>
-  </div>
-</header>
+    /* 顶部 Header */
+    .header { height: 64px; background: var(--panel); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; padding: 0 24px; flex-shrink: 0; box-shadow: 0 1px 4px rgba(0,0,0,0.05); z-index: 100;}
+    .logo { font-size: 20px; font-weight: 900; color: #e60012; display: flex; align-items: center; gap: 10px;}
+    .logo span { font-size: 12px; color: #666; font-weight: normal; margin-top: 5px;}
     
-  <main class="site-content-index">
-    <div class="post-list-container">
-      
-        
-          
-            
-              
-                
-                  
-                    
-          
-            
-              
-                
-                  
-                    
-          
-            
-                  
-                    
-          
-            
-                  
-                    
-          
-            
-                  
-                    
-          
-            
-              
-                
-                  
-                    
-          
-            
-                  
-                    
-          
-            
-                  
-                    
-          
-            
-                  
-                    
-          
-            
-                  
-                    
-          
-            
-                  
-                    
-          
-            
-                  
-                    
-          
-            
-                  
-                    
-          
-            
-                  
-                    
-          
-            
-                  
-                    
+    .header-actions { display: flex; gap: 15px; align-items: center;}
+    .btn { padding: 6px 16px; border-radius: 4px; border: 1px solid var(--border); background: #fff; color: var(--text-main); cursor: pointer; transition: 0.2s; font-weight: 500;}
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: #40a9ff; color: #fff; }
+    
+    /* AI 极速配 按钮 */
+    .btn-ai { 
+        background: linear-gradient(135deg, #ff8a00 0%, #e52e71 100%); 
+        color: white; border: none; display: flex; align-items: center; gap: 8px; 
+        font-weight: 900; font-size: 15px; border-radius: 30px; padding: 10px 28px; 
+        box-shadow: 0 4px 15px rgba(229, 46, 113, 0.4); transition: 0.3s; 
+        animation: pulse-btn 2s infinite;
+    }
+    .btn-ai:hover { transform: scale(1.05); }
+    @keyframes pulse-btn {
+        0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(229, 46, 113, 0.7); }
+        70% { transform: scale(1.05); box-shadow: 0 0 0 12px rgba(229, 46, 113, 0); }
+        100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(229, 46, 113, 0); }
+    }
 
-                      
-                        
-                          
-                          
-                          
-                              
-                                <ul class="post-list-by-year">
-                                  <li class="post-arch-year">
-                                    <h1 class="arch-year"><a>
-                                        2019
-                                      </a></h1>
-                                  </li>
-                                  
-                                    
-                                      <ul class="post-list">
-                                        
-                                          <li class="post-list-item">
-                                            <h2>
-                                              <a class="post-title" href="/2019/03/16/ES8中的Async-Await函数/">
-                                                ES8中的async函数[译]
-                                              </a>
-                                              <span class="post-date">
-                                                03-16
-                                              </span>
-                                            </h2>
-                                          </li>
-                                          
-                                      </ul>
-                                      
-                                </ul>
-                                
-                                <ul class="post-list-by-year">
-                                  <li class="post-arch-year">
-                                    <h1 class="arch-year"><a>
-                                        2018
-                                      </a></h1>
-                                  </li>
-                                  
-                                    
-                                      <ul class="post-list">
-                                        
-                                          <li class="post-list-item">
-                                            <h2>
-                                              <a class="post-title" href="/2018/08/16/EventLoop机制解析/">
-                                                Event Loop机制解析
-                                              </a>
-                                              <span class="post-date">
-                                                08-16
-                                              </span>
-                                            </h2>
-                                          </li>
-                                          
-                                          <li class="post-list-item">
-                                            <h2>
-                                              <a class="post-title" href="/2018/04/26/js模块中的AMD和CMD/">
-                                                JS模块规范CommonJS和AMD
-                                              </a>
-                                              <span class="post-date">
-                                                04-26
-                                              </span>
-                                            </h2>
-                                          </li>
-                                          
-                                          <li class="post-list-item">
-                                            <h2>
-                                              <a class="post-title" href="/2018/04/20/Throttle和debounce的概念及实现/">
-                                                Throttle和dDebounce的概念及实现
-                                              </a>
-                                              <span class="post-date">
-                                                04-20
-                                              </span>
-                                            </h2>
-                                          </li>
-                                          
-                                          <li class="post-list-item">
-                                            <h2>
-                                              <a class="post-title" href="/2018/02/04/ES6中的数组去重/">
-                                                ES6中的数组去重
-                                              </a>
-                                              <span class="post-date">
-                                                02-04
-                                              </span>
-                                            </h2>
-                                          </li>
-                                          
-                                      </ul>
-                                      
-                                </ul>
-                                
-                                <ul class="post-list-by-year">
-                                  <li class="post-arch-year">
-                                    <h1 class="arch-year"><a>
-                                        2017
-                                      </a></h1>
-                                  </li>
-                                  
-                                    
-                                      <ul class="post-list">
-                                        
-                                          <li class="post-list-item">
-                                            <h2>
-                                              <a class="post-title" href="/2017/10/24/Flexbox布局完全指南/">
-                                                Flexbox布局完全指南 [译]
-                                              </a>
-                                              <span class="post-date">
-                                                10-24
-                                              </span>
-                                            </h2>
-                                          </li>
-                                          
-                                          <li class="post-list-item">
-                                            <h2>
-                                              <a class="post-title" href="/2017/09/01/ECMAScript5-1-13-函数的定义/">
-                                                ECMAScript5.1-(13)函数的定义
-                                              </a>
-                                              <span class="post-date">
-                                                09-01
-                                              </span>
-                                            </h2>
-                                          </li>
-                                          
-                                          <li class="post-list-item">
-                                            <h2>
-                                              <a class="post-title" href="/2017/08/21/ECMAScript5-1-12-语句/">
-                                                ECMAScript5.1-(12)语句
-                                              </a>
-                                              <span class="post-date">
-                                                08-21
-                                              </span>
-                                            </h2>
-                                          </li>
-                                          
-                                          <li class="post-list-item">
-                                            <h2>
-                                              <a class="post-title" href="/2017/08/16/ECMAScript5-1-11-表达式/">
-                                                ECMAScript5.1-(11)表达式
-                                              </a>
-                                              <span class="post-date">
-                                                08-16
-                                              </span>
-                                            </h2>
-                                          </li>
-                                          
-                                          <li class="post-list-item">
-                                            <h2>
-                                              <a class="post-title" href="/2017/07/02/ECMAScript5-1-10-可执行代码和执行上下文/">
-                                                ECMAScript5.1-(10)可执行代码和执行上下文
-                                              </a>
-                                              <span class="post-date">
-                                                07-02
-                                              </span>
-                                            </h2>
-                                          </li>
-                                          
-                                          <li class="post-list-item">
-                                            <h2>
-                                              <a class="post-title" href="/2017/06/25/ECMAScript5-1-9-类型转换/">
-                                                ECMAScript5.1-(9)类型转换
-                                              </a>
-                                              <span class="post-date">
-                                                06-25
-                                              </span>
-                                            </h2>
-                                          </li>
-                                          
-                                          <li class="post-list-item">
-                                            <h2>
-                                              <a class="post-title" href="/2017/06/19/ECMAScript5-1-8-值的类型/">
-                                                ECMAScript5.1-(8)值的类型
-                                              </a>
-                                              <span class="post-date">
-                                                06-19
-                                              </span>
-                                            </h2>
-                                          </li>
-                                          
-                                          <li class="post-list-item">
-                                            <h2>
-                                              <a class="post-title" href="/2017/03/24/解析javascript的执行和闭包/">
-                                                解析javascript的执行和闭包
-                                              </a>
-                                              <span class="post-date">
-                                                03-24
-                                              </span>
-                                            </h2>
-                                          </li>
-                                          
-                                          <li class="post-list-item">
-                                            <h2>
-                                              <a class="post-title" href="/2017/02/13/JS中的操作符和类型转换/">
-                                                JS中的操作符和类型转换
-                                              </a>
-                                              <span class="post-date">
-                                                02-13
-                                              </span>
-                                            </h2>
-                                          </li>
-                                          
-                                          <li class="post-list-item">
-                                            <h2>
-                                              <a class="post-title" href="/2017/02/01/掌握开发者工具—控制台/">
-                                                掌握开发者工具—控制台 [译]
-                                              </a>
-                                              <span class="post-date">
-                                                02-01
-                                              </span>
-                                            </h2>
-                                          </li>
-                                          
-                                      </ul>
-                                      
-                                </ul>
-                                
+    /* 移动端主切换（桌面隐藏） */
+    .mobile-switch { display: none; }
+
+    /* 主体布局 */
+    .main-container { flex: 1; display: flex; overflow: hidden; background: #fff;}
+
+    /* 左侧状态页签 */
+    .left-panel { width: 180px; background: #fafafa; border-right: 1px solid var(--border); display: flex; flex-direction: column; flex-shrink: 0;}
+    .left-menu { padding: 10px 0; height: 100%;}
+    .left-tab { padding: 15px 20px; cursor: pointer; color: var(--text-sub); border-left: 3px solid transparent; font-weight: 500; transition: 0.2s;}
+    .left-tab.active { color: var(--primary); background: #fff; border-left-color: var(--primary); font-weight: bold;}
+    .left-tab:hover:not(.active) { background: #f0f2f5; }
+
+    /* 中间手机预览 */
+    .center-panel { flex: 0 0 380px; display: flex; justify-content: center; align-items: center; background: #ebedf0; position: relative; overflow: hidden; flex-shrink: 0;}
+    .phone-mockup { width: 320px; height: 640px; background: #fff; border: 10px solid #111; border-radius: 36px; position: relative; overflow: hidden; box-shadow: 0 20px 50px -12px rgba(0,0,0,0.3); display: flex; flex-direction: column; flex-shrink: 0; transition: transform 0.3s;}
+    @media (max-height: 800px) { .phone-mockup { transform: scale(0.9); } }
+    @media (max-height: 720px) { .phone-mockup { transform: scale(0.8); } }
+    @media (max-height: 640px) { .phone-mockup { transform: scale(0.7); } }
+    
+    .notch { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 120px; height: 22px; background: #111; border-radius: 0 0 16px 16px; z-index: 100; }
+    
+    .h5-content { flex: 1; background: #f8f8f8; position: absolute; inset: 0; display: none; flex-direction: column; overflow-y: auto;}
+    .h5-content.active { display: flex; animation: fadeIn 0.3s; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* 大转盘 */
+    .bg-layer { position: absolute; inset: 0; z-index: 1; transition: 0.8s;}
+    .bg-grass { position: absolute; top: 42%; left: -10%; width: 120%; height: 60%; border-radius: 50% 50% 0 0; z-index: 2; transition: 0.8s;}
+    
+    .unparsed .bg-layer { background: #e0e0e0; }
+    .unparsed .bg-grass { background: #d0d0d0; }
+    .unparsed .wheel-outer { background: #ccc; box-shadow: none; border-color: #ddd;}
+    .unparsed .wheel-inner { background: repeating-conic-gradient(#f5f5f5 0 60deg, #e5e5e5 60deg 120deg); }
+    .unparsed .wheel-pointer { border-top-color: #aaa; }
+    .unparsed .wheel-go { background: #bbb; box-shadow: none;}
+    .unparsed .prize-text { color: #999; }
+    .unparsed .wx-icon { background: #ccc; }
+    .unparsed .wood-bar { background: #ddd; }
+    .unparsed .header-title h1 { color: #999; text-shadow: none; }
+    .unparsed .header-title .sub-title { background: #ddd; color: #999; text-shadow: none;}
+    
+    .parsed .bg-layer { background: linear-gradient(180deg, #4faaf6 0%, #81c5ff 100%); }
+    .parsed .bg-grass { background: linear-gradient(180deg, #81df67 0%, #49c129 100%); }
+    .parsed .wheel-outer { background: linear-gradient(135deg, #fef08a, #f59e0b); box-shadow: 0 10px 25px rgba(0,0,0,0.3), inset 0 0 10px rgba(255,255,255,0.8); border-color: #fff;}
+    .parsed .wheel-inner { background: conic-gradient(#ffffff 0 60deg, #fef3c7 60deg 120deg, #ffffff 120deg 180deg, #fef3c7 180deg 240deg, #ffffff 240deg 300deg, #fef3c7 300deg 360deg); }
+    .parsed .wheel-pointer { border-top-color: #e11d48; filter: drop-shadow(0 6px 4px rgba(0,0,0,0.4)); }
+    .parsed .wheel-go { background: radial-gradient(circle at 30% 30%, #fb923c, #ea580c); box-shadow: 0 6px 15px rgba(0,0,0,0.4), inset 0 -4px 10px rgba(0,0,0,0.2); }
+    .parsed .prize-text { color: #65340d; }
+    .parsed .wx-icon { background: #07c160; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+    .parsed .wx-icon.cry { background: #fbbf24; }
+    .parsed .wood-bar { background: linear-gradient(180deg, #fde047 0%, #d97706 100%); box-shadow: 0 8px 15px rgba(0,0,0,0.3), inset 0 2px 5px rgba(255,255,255,0.6); }
+    .parsed .header-title h1 { color: #fff; text-shadow: -2px -2px 0 #1e3a8a, 2px -2px 0 #1e3a8a, -2px 2px 0 #1e3a8a, 2px 2px 0 #1e3a8a, 0 6px 10px rgba(0,0,0,0.3); }
+    .parsed .header-title .sub-title { background: rgba(0,0,0,0.2); color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+
+    .nav-bar { height: 88px; padding-top: 44px; display: flex; justify-content: space-between; align-items: center; padding-left: 20px; padding-right: 20px; color: #333; font-weight: bold; font-size: 16px; position: relative; z-index: 50;}
+    .header-title { text-align: center; margin-top: 5px; position: relative; z-index: 10;}
+    .header-title h1 { font-size: 32px; font-weight: 900; letter-spacing: 1px; transform: skewX(-6deg); transition: 0.8s;}
+    .header-title h1 span { color: #f97316; }
+    .header-title .sub-title { font-size: 13px; font-weight: bold; margin-top: 5px; display: inline-block; padding: 3px 10px; border-radius: 10px; transition: 0.8s;}
+    
+    .wheel-container { width: var(--wheel-size); height: var(--wheel-size); margin: 10px auto 0; position: relative; z-index: 10;}
+    .wheel-outer { width: 100%; height: 100%; border-radius: 50%; padding: 15px; position: relative; border: 2px solid; transition: 0.8s;}
+    .wheel-outer::before { content: ''; position: absolute; inset: 0px; border-radius: 50%; background-image: radial-gradient(circle, #fff 2px, #fcd34d 4px, transparent 5px); background-size: 20px 20px; opacity: 1; }
+    .wheel-inner { width: 100%; height: 100%; border-radius: 50%; position: relative; overflow: hidden; box-shadow: inset 0 0 15px rgba(0,0,0,0.1); transition: 0.8s;}
+    .wheel-inner::after { content: ''; position: absolute; inset: 0; background: repeating-conic-gradient(transparent 0 59.5deg, rgba(217,119,6,0.6) 59.5deg 60deg); border-radius: 50%; }
+    .wheel-pointer { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 12px solid transparent; border-right: 12px solid transparent; border-top: 36px solid; z-index: 40; transition: 0.8s;}
+    .wheel-pointer::after { content: ''; position: absolute; top: -36px; left: -7px; width: 14px; height: 14px; background: radial-gradient(circle at 30% 30%, #fff, #fcd34d, #d97706); border-radius: 50%; border: 1px solid #fff; }
+    .wheel-go { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 65px; height: 65px; border-radius: 50%; border: 4px solid #fff; color: white; font-weight: 900; font-size: 22px; display: flex; justify-content: center; align-items: center; z-index: 35; transition: 0.8s;}
+    
+    /* 奖品定位：极坐标自适应，随 --wheel-size 缩放 */
+    .prize-item { position: absolute; top: 50%; left: 50%; width: 70px; height: 70px; z-index: 10; }
+    .prize-content { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; }
+    .prize-text { font-size: 11px; font-weight: 900; margin-bottom: 4px; white-space: nowrap; transition: 0.8s;}
+    .wx-icon { width: 22px; height: 22px; border-radius: 50%; display: flex; justify-content: center; align-items: center; color: #fff; font-size: 11px; font-weight: bold; transition: 0.8s;}
+    .item-1 { transform: translate(-50%, -50%) rotate(30deg) translateY(calc(var(--wheel-size) * -0.31)); }
+    .item-2 { transform: translate(-50%, -50%) rotate(90deg) translateY(calc(var(--wheel-size) * -0.31)); }
+    .item-3 { transform: translate(-50%, -50%) rotate(150deg) translateY(calc(var(--wheel-size) * -0.31)); }
+    .item-4 { transform: translate(-50%, -50%) rotate(210deg) translateY(calc(var(--wheel-size) * -0.31)); }
+    .item-5 { transform: translate(-50%, -50%) rotate(270deg) translateY(calc(var(--wheel-size) * -0.31)); }
+    .item-6 { transform: translate(-50%, -50%) rotate(330deg) translateY(calc(var(--wheel-size) * -0.31)); }
+    
+    .wood-bar { width: 230px; height: 40px; margin: -20px auto 0; border-radius: 20px; border: 3px solid #fff; z-index: 45; position: relative; display: flex; justify-content: center; align-items: center; transition: 0.8s;}
+    .wood-bar span { color: #fff; font-size: 12px; font-weight: bold; text-shadow: 1px 1px 2px rgba(0,0,0,0.5);}
+    .wood-bar .num { color: #ef4444; font-size: 14px; margin: 0 4px; background: #fff; padding: 0 8px; border-radius: 4px; box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);}
+    
+    .task-panel { background: #fff; margin-top: 15px; padding: 15px; border-radius: 20px 20px 0 0; flex: 1; z-index: 10; box-shadow: 0 -4px 15px rgba(0,0,0,0.05);}
+    .task-title { font-size: 14px; font-weight: bold; margin-bottom: 8px; color: #333;}
+    .task-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f1f5f9;}
+    .task-info h4 { font-size: 13px; color: #333; margin-bottom: 2px; display: flex; align-items: center; font-weight: normal;}
+    .task-info h4 span { font-size: 11px; color: #888; margin-left: 8px;}
+    .task-info p { font-size: 12px; color: #333; margin-bottom: 2px;}
+    .task-btn { border: 1px solid #cbd5e1; background: #fff; padding: 4px 12px; border-radius: 15px; font-size: 11px; color: #333; font-weight: bold;}
+
+    /* 活动说明弹窗 */
+    .overlay-mask { position: absolute; inset: 0; background: rgba(0,0,0,0.7); z-index: 200; display: flex; justify-content: center; align-items: center;}
+    .dialog-box { width: 85%; background: #fff; border-radius: 12px; overflow: hidden; position: relative; padding: 20px;}
+    .dialog-title { text-align: center; font-size: 18px; font-weight: bold; color: #f59e0b; margin-bottom: 15px; }
+    .dialog-content { font-size: 13px; color: #666; line-height: 1.6;}
+    .close-btn { position: absolute; top: 15px; right: 15px; width: 24px; height: 24px; background: rgba(0,0,0,0.1); border-radius: 50%; display: flex; justify-content: center; align-items: center; color: #666; cursor: pointer; font-weight: bold;}
+
+    /* 中奖/未中奖弹窗 */
+    .result-box { width: 85%; background: #fff; border-radius: 16px; overflow: hidden; position: relative; display: flex; flex-direction: column; align-items: center; margin-top: 50px;}
+    .res-banner { width: 120%; height: 40px; background: #ef4444; position: absolute; top: 20px; left: -10%; transform: rotate(-2deg); display: flex; justify-content: center; align-items: center; color: #fff; font-weight: bold; font-size: 18px; z-index: 10;}
+    .res-banner::before, .res-banner::after { content: ''; position: absolute; bottom: -10px; border-top: 10px solid #b91c1c; border-left: 10px solid transparent; border-right: 10px solid transparent;}
+    .res-banner::before { left: 0; border-left-color: #b91c1c;}
+    .res-banner::after { right: 0; border-right-color: #b91c1c;}
+    .res-banner.orange { background: #f97316; }
+    .res-banner.orange::before, .res-banner.orange::after { border-top-color: #c2410c; }
+    .res-banner.orange::before { border-left-color: #c2410c; }
+    .res-banner.orange::after { border-right-color: #c2410c; }
+    
+    .res-body { background: #fff; width: 100%; padding: 60px 20px 20px; text-align: center; border-radius: 16px 16px 0 0; z-index: 5;}
+    .res-icon { font-size: 50px; margin-bottom: 10px;}
+    .res-text { font-size: 16px; font-weight: bold; color: #333; margin-bottom: 5px;}
+    
+    .res-footer { background: #f59e0b; width: 100%; padding: 20px; border-radius: 0 0 16px 16px; display: flex; flex-direction: column; align-items: center; z-index: 5;}
+    .res-tip { color: #fffbeb; font-size: 12px; margin-bottom: 15px;}
+    .res-btns { display: flex; gap: 15px; width: 100%; justify-content: center;}
+    .res-btn { padding: 8px 20px; border-radius: 20px; font-size: 14px; font-weight: bold; cursor: pointer; border: none;}
+    .res-btn.outline { background: transparent; border: 1px solid #fff; color: #fff;}
+    .res-btn.solid { background: #fff; color: #f59e0b;}
+
+    /* 分享效果 */
+    .wechat-bg { background: #ededed; flex: 1; display: flex; flex-direction: column;}
+    .wechat-nav { height: 80px; padding-top: 40px; display: flex; justify-content: space-between; align-items: center; padding-left: 15px; padding-right: 15px; font-weight: bold; font-size: 16px; color: #333; background: #ededed; border-bottom: 1px solid #dcdcdc;}
+    .wechat-chat { padding: 20px; display: flex; flex-direction: column; gap: 20px;}
+    .chat-card-box { display: flex; gap: 10px;}
+    .chat-avatar { width: 40px; height: 40px; background: #ccc; border-radius: 4px;}
+    .chat-card { background: #fff; padding: 12px; border-radius: 4px; width: 200px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);}
+    .chat-title { font-size: 14px; color: #333; margin-bottom: 5px; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;}
+    .chat-desc { font-size: 12px; color: #999; display: flex; justify-content: space-between;}
+    .chat-thumb { width: 40px; height: 40px; background: #60a5fa; border-radius: 4px;}
+
+    /* 右侧表单区 */
+    .right-panel { flex: 1; border-left: 1px solid var(--border); display: flex; flex-direction: column; background: #fff; min-width: 500px;}
+    .right-tabs { display: flex; border-bottom: 1px solid var(--border); padding: 0 20px; background: #fff; justify-content: space-around;}
+    .right-tab { padding: 15px 10px; font-size: 14px; cursor: pointer; color: var(--text-sub); position: relative; font-weight: bold;}
+    .right-tab.active { color: var(--primary);}
+    .right-tab.active::after { content: ''; position: absolute; bottom: -1px; left: 0; width: 100%; height: 2px; background: var(--primary);}
+    
+    .form-content { flex: 1; overflow-y: auto; padding: 20px 30px; background: #fff; max-width: 800px; margin: 0 auto; width: 100%;}
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; animation: fadeIn 0.3s; }
+    
+    .form-group { margin-bottom: 18px; display: flex; align-items: flex-start; }
+    .form-label { width: 130px; text-align: right; padding-right: 15px; color: #555; line-height: 32px; flex-shrink: 0;}
+    .form-label span { color: #ff4d4f; margin-right: 4px;}
+    .form-control { flex: 1; }
+    .form-input { width: 100%; padding: 6px 12px; border: 1px solid var(--border); border-radius: 4px; outline: none; transition: 0.3s; font-size: 13px; line-height: 20px;}
+    
+    .radio-group { display: flex; gap: 15px; line-height: 32px; align-items: center; flex-wrap: wrap;}
+    .radio-group label { display: flex; align-items: center; cursor: pointer;}
+    .radio-group input { margin-right: 5px; cursor: pointer;}
+    
+    .upload-box { width: 100px; height: 130px; border: 1px dashed #d9d9d9; border-radius: 6px; display: flex; justify-content: center; align-items: center; font-size: 24px; color: #d9d9d9; cursor: pointer; background: #fafafa;}
+    .upload-tip { font-size: 12px; color: var(--text-sub); margin-top: 8px; line-height: 1.5;}
+    .section-title { font-size: 14px; font-weight: bold; color: #333; margin: 30px 0 20px 0; padding-bottom: 10px; border-bottom: 1px solid #eee;}
+    .rule-input { padding: 4px 8px; border: 1px solid #ddd; border-radius: 4px; width: 80px; text-align: center; }
+
+    .dynamic-prize-item { border: 1px dashed #ccc; padding: 15px; border-radius: 6px; margin-bottom: 15px; background: #fafafa; position: relative;}
+    .dynamic-prize-item .form-group { margin-bottom: 12px; }
+    .dynamic-prize-item .form-label { width: 110px; font-size: 12px;}
+
+    @keyframes fillFlash { 0% { background-color: #f3e8ff; border-color: #c084fc; } 100% { background-color: #fff; border-color: var(--border); } }
+    .ai-flash { animation: fillFlash 2s ease-out forwards; }
+
+    /* 弹窗 */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000; display: none; justify-content: center; align-items: center; opacity: 0; transition: 0.3s; backdrop-filter: blur(2px);}
+    .modal-overlay.active { display: flex; opacity: 1;}
+    .modal-box { background: #fff; width: 650px; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.2); display: flex; flex-direction: column; transform: translateY(20px); transition: 0.3s;}
+    .modal-overlay.active .modal-box { transform: translateY(0);}
+    .modal-header { padding: 15px 20px; background: #f8fafc; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-weight: bold; font-size: 15px;}
+    .modal-body { padding: 30px 20px; flex: 1; text-align: center; min-height: 250px; display: flex; flex-direction: column; justify-content: center;}
+    .upload-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px;}
+    .upload-card { border: 2px dashed var(--border); border-radius: 8px; padding: 30px 15px; cursor: pointer; transition: 0.2s; background: #fafafa;}
+    .upload-card:hover { border-color: var(--ai-color); background: #f3e8ff;}
+    .upload-card.active { border-color: var(--human-color); background: #f0fdf4; border-style: solid;}
+    .upload-icon { font-size: 36px; margin-bottom: 10px;}
+    .loading-state { display: none; flex-direction: column; align-items: center;}
+    .spinner { width: 40px; height: 40px; border: 4px solid #e0e7ff; border-top: 4px solid var(--ai-color); border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 15px;}
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+    .preview-state { display: none; text-align: left;}
+    .preview-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 13px;}
+    .preview-table th, .preview-table td { border: 1px solid var(--border); padding: 8px 12px;}
+    .preview-table th { background: #f8fafc; color: var(--text-sub); text-align: left; width: 130px;}
+    .modal-footer { padding: 15px 20px; border-top: 1px solid var(--border); text-align: right; display: flex; justify-content: flex-end; gap: 10px;}
+    .btn-confirm { background: var(--ai-color); color: white; border: none; padding: 10px 20px; border-radius: 6px; font-weight: bold; cursor: pointer; display: none;}
+    .btn-confirm:hover { background: #6d28d9;}
+
+    /* ==================== 移动端适配 ==================== */
+    @media (max-width: 900px) {
+        html { height: 100%; }
+        html, body {
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+        }
+        body {
+            display: flex;
+            flex-direction: column;
+            font-size: 14px;
+        }
+
+        /* ---- Header ---- */
+        .header {
+            height: 54px;
+            padding: 0 12px;
+            flex-shrink: 0;
+        }
+        .logo { font-size: 17px; gap: 6px; }
+        .logo span { display: none; }
+        .header-actions { gap: 8px; }
+        .header-actions .btn:not(.btn-ai) { display: none; }
+        .btn-ai {
+            padding: 8px 18px;
+            font-size: 13px;
+            border-radius: 22px;
+            gap: 5px;
+        }
+
+        /* ---- 移动端主切换 ---- */
+        .mobile-switch {
+            display: flex;
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+            padding: 8px 12px;
+            gap: 8px;
+            flex-shrink: 0;
+            z-index: 99;
+        }
+        .ms-btn {
+            flex: 1;
+            padding: 9px 0;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: #f5f7fa;
+            color: #555;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+        }
+        .ms-btn.active {
+            background: linear-gradient(135deg, #ff8a00, #e52e71);
+            color: #fff;
+            border-color: transparent;
+            box-shadow: 0 3px 10px rgba(229,46,113,0.3);
+        }
+
+        /* ---- 主容器 ---- */
+        .main-container {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* ---- 视图切换 ---- */
+        body:not(.view-config) .right-panel { display: none; }
+        body.view-config .left-panel,
+        body.view-config .center-panel { display: none; }
+
+        /* ---- 左侧5个页签 → 水平滚动 Tab ---- */
+        .left-panel {
+            width: 100%;
+            flex-direction: row;
+            border-right: none;
+            border-bottom: 1px solid var(--border);
+            background: #fff;
+            flex-shrink: 0;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+        .left-panel::-webkit-scrollbar { display: none; }
+        .left-menu {
+            display: flex;
+            height: auto;
+            padding: 0;
+            flex-shrink: 0;
+        }
+        .left-tab {
+            padding: 12px 15px;
+            border-left: none;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+            font-size: 13px;
+        }
+        .left-tab.active {
+            border-left-color: transparent;
+            border-bottom-color: var(--primary);
+            background: #fff;
+        }
+        .left-tab:hover:not(.active) { background: transparent; }
+
+        /* ---- 中间预览（去掉手机壳，全宽） ---- */
+        .center-panel {
+            flex: 1;
+            width: 100%;
+            min-height: 0;
+            background: #ebedf0;
+            display: block;
+            padding: 0;
+        }
+        .phone-mockup {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            transform: none !important;
+        }
+        .notch { display: none; }
+
+        /* 转盘自适应 */
+        :root { --wheel-size: clamp(210px, 68vw, 270px); }
+        .wood-bar { width: min(230px, 78vw); }
+        .prize-text { font-size: 10px; }
+        .wheel-go { width: 58px; height: 58px; font-size: 19px; }
+        .nav-bar { font-size: 15px; }
+        .header-title h1 { font-size: 28px; }
+        .task-panel { padding: 14px; }
+
+        /* ---- 右侧配置 ---- */
+        .right-panel {
+            flex: 1;
+            min-width: 0;
+            min-height: 0;
+            border-left: none;
+        }
+        .right-tabs {
+            justify-content: flex-start;
+            overflow-x: auto;
+            padding: 0 8px;
+            flex-shrink: 0;
+            scrollbar-width: none;
+        }
+        .right-tabs::-webkit-scrollbar { display: none; }
+        .right-tab {
+            padding: 13px 14px;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+        .form-content {
+            padding: 16px 14px 40px;
+            max-width: none;
+        }
+
+        /* ---- 表单：上下结构 ---- */
+        .form-group {
+            flex-direction: column;
+            margin-bottom: 15px;
+        }
+        .form-label {
+            width: 100%;
+            text-align: left;
+            padding: 0 0 6px 0;
+            line-height: 1.5;
+            font-size: 13px;
+            color: #444;
+            font-weight: 500;
+        }
+        .form-input { font-size: 16px; padding: 9px 12px; }
+        .rule-input { font-size: 16px; }
+        .radio-group { gap: 12px; line-height: 28px; }
+        .radio-group label { font-size: 13px; }
+        .section-title { margin: 22px 0 14px; font-size: 14px; }
+        .dynamic-prize-item { padding: 12px; }
+        .dynamic-prize-item .form-label { width: 100%; font-size: 13px; }
+        .dynamic-prize-item .form-group { margin-bottom: 12px; }
+
+        /* ---- 弹窗 ---- */
+        .modal-box {
+            width: 92vw;
+            max-width: 480px;
+            max-height: 86vh;
+            overflow-y: auto;
+        }
+        .modal-body { padding: 20px 16px; min-height: auto; }
+        .upload-grid { grid-template-columns: 1fr; gap: 12px; }
+        .upload-card { padding: 22px 12px; }
+        .preview-table th { width: 78px; }
+        .preview-table th, .preview-table td { padding: 8px; font-size: 12px; }
+        .modal-footer { padding: 12px 16px; }
+    }
+</style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo">
+            🏦 泰安银行 <span>营销活动系统</span>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-ai" onclick="openImportModal()"><span>✨</span> AI 极速配</button>
+            <button class="btn">活动暂存</button>
+            <button class="btn btn-primary">预览与提交</button>
+        </div>
     </div>
-  </main>
-  
-                      
-    <footer class="site-footer">
-  <p>Built with <a href="http://hexo.io/" target="_blank" rel="noopener" class="wp-copy">Hexo <i class="iconfont icon-hexo"></i></a></p>
-  <p>Server by <a href="https://pages.github.com/" target="_blank" rel="noopener" class="wp-copy">Github <i class="iconfont icon-github"></i></a> & deployed by <a href="https://travis-ci.com/" target="_blank" rel="noopener">Travis CI <i class="iconfont icon-travisci"></i></a></p>
-</footer>
-</div>
+
+    <!-- 移动端主切换（桌面隐藏） -->
+    <div class="mobile-switch">
+        <button class="ms-btn active" data-view="preview" onclick="switchMobileView('preview')">📱 活动预览</button>
+        <button class="ms-btn" data-view="config" onclick="switchMobileView('config')">⚙️ 活动配置</button>
+    </div>
+
+    <div class="main-container">
+        <!-- 左侧：5个状态页签 -->
+        <div class="left-panel">
+            <div class="left-menu">
+                <div class="left-tab active" onclick="switchView(0)">活动页面</div>
+                <div class="left-tab" onclick="switchView(1)">活动说明</div>
+                <div class="left-tab" onclick="switchView(2)">中奖页面</div>
+                <div class="left-tab" onclick="switchView(3)">未中奖页</div>
+                <div class="left-tab" onclick="switchView(4)">分享效果</div>
+            </div>
+        </div>
+
+        <!-- 中间：手机预览 -->
+        <div class="center-panel">
+            <div class="phone-mockup">
+                <div class="notch"></div>
+
+                <!-- 1. 活动页面 (大转盘) -->
+                <div class="h5-content unparsed active" id="view-wheel">
+                    <div class="bg-layer"></div>
+                    <div class="bg-grass"></div>
+                    <div class="nav-bar"><div class="back">＜</div><div id="pv-nav-title">请配置活动</div><div class="more">...</div></div>
+                    <div class="header-title">
+                        <h1 id="pv-main-title">等待配置</h1>
+                        <div class="sub-title" id="pv-sub-title">请上传物料包</div>
+                    </div>
+                    <div class="wheel-container">
+                        <div class="wheel-outer">
+                            <div class="wheel-inner" id="wheel-prizes">
+                                <!-- 动态渲染奖品 -->
+                            </div>
+                        </div>
+                        <div class="wheel-pointer"></div>
+                        <div class="wheel-go">GO</div>
+                    </div>
+                    <div class="wood-bar"><span>当前还剩 <span class="num">0</span> 次抽奖机会</span></div>
+                    <div class="task-panel">
+                        <div class="task-title">任务详情</div>
+                        <div class="task-row"><div class="task-info"><h4>任务一 <span>0/1</span></h4><p>当月首次登录手机银行</p></div><div class="task-btn">去登录</div></div>
+                    </div>
+                </div>
+
+                <!-- 2. 活动说明 (弹窗) -->
+                <div class="h5-content" id="view-rule">
+                    <div class="bg-layer"></div>
+                    <div class="bg-grass"></div>
+                    <div class="overlay-mask">
+                        <div class="dialog-box">
+                            <div class="dialog-title">活动说明</div>
+                            <div class="close-btn">×</div>
+                            <div class="dialog-content">
+                                <p><strong>活动时间：</strong><br>2026-11-16 15:07 至 2026-11-26 23:59</p>
+                                <p style="margin-top:10px;"><strong>活动说明：</strong><br>活动期间内，用户参与大转盘即有机会中奖。最终抽奖结果以实际抽中的奖品为准。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. 中奖页面 -->
+                <div class="h5-content" id="view-win">
+                    <div class="bg-layer"></div>
+                    <div class="bg-grass"></div>
+                    <div class="overlay-mask">
+                        <div class="result-box">
+                            <div class="res-banner">恭喜中奖啦！</div>
+                            <div class="res-body">
+                                <div class="res-icon">🎁</div>
+                                <div class="res-text">8.88元微信立减金</div>
+                            </div>
+                            <div class="res-footer">
+                                <div class="res-tip">奖品可前往"我的"-"权益"查看</div>
+                                <div class="res-btns">
+                                    <button class="res-btn outline">再抽一次</button>
+                                    <button class="res-btn solid">查看奖品</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. 未中奖页面 -->
+                <div class="h5-content" id="view-lose">
+                    <div class="bg-layer"></div>
+                    <div class="bg-grass"></div>
+                    <div class="overlay-mask">
+                        <div class="result-box">
+                            <div class="res-banner orange">很遗憾，未中奖</div>
+                            <div class="res-body">
+                                <div class="res-icon">😭</div>
+                                <div class="res-text">再接再厉！</div>
+                            </div>
+                            <div class="res-footer" style="background: #ea580c;">
+                                <div class="res-btns">
+                                    <button class="res-btn solid" style="width:100%; color:#ea580c;">再抽一次</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. 分享效果 -->
+                <div class="h5-content" id="view-share">
+                    <div class="wechat-bg">
+                        <div class="wechat-nav"><div>&lt;</div><div>专属福利群(500)</div><div>...</div></div>
+                        <div class="wechat-chat">
+                            <div class="chat-card-box">
+                                <div class="chat-avatar" style="background:#fca5a5;"></div>
+                                <div class="chat-card">
+                                    <div class="chat-title">月月登录有礼，最高10元立减金等您拿！</div>
+                                    <div class="chat-desc">
+                                        <span>登录手机银行，参与幸运大转盘！</span>
+                                        <div class="chat-thumb"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="chat-card-box" style="flex-direction: row-reverse;">
+                                <div class="chat-avatar" style="background:#93c5fd;"></div>
+                                <div class="chat-card">
+                                    <div class="chat-title">月月登录有礼，最高10元立减金等您拿！</div>
+                                    <div class="chat-desc">
+                                        <span>登录手机银行，参与幸运大转盘！</span>
+                                        <div class="chat-thumb"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 右侧：表单区 -->
+        <div class="right-panel">
+            <div class="right-tabs">
+                <div class="right-tab active" onclick="switchTab(0)">基本信息</div>
+                <div class="right-tab" onclick="switchTab(1)">规则配置</div>
+                <div class="right-tab" onclick="switchTab(2)">奖品设置</div>
+                <div class="right-tab" onclick="switchTab(3)">高级设置</div>
+            </div>
+            
+            <div class="form-content">
+                <!-- Tab 1：基本信息 -->
+                <div class="tab-pane active" id="pane-0">
+                    <div class="form-group"><div class="form-label"><span>*</span>活动名称：</div><div class="form-control"><input type="text" class="form-input" id="inp-name" placeholder="请输入活动名称"></div></div>
+                    <div class="form-group"><div class="form-label"><span>*</span>活动副标题：</div><div class="form-control"><input type="text" class="form-input" id="inp-subname" placeholder="请输入副标题"></div></div>
+                    <div class="form-group"><div class="form-label"><span>*</span>活动时间：</div><div class="form-control radio-group"><input type="text" class="form-input" style="width: 180px;" value="2026-11-16 09:33" disabled> <span>至</span> <input type="text" class="form-input" style="width: 180px;" value="2026-11-26 23:59" disabled></div></div>
+                    <div class="form-group"><div class="form-label"><span>*</span>活动对象：</div><div class="form-control"><input type="text" class="form-input" id="inp-crowd" placeholder="请输入活动对象"></div></div>
+                    <div class="form-group"><div class="form-label">活动说明：</div><div class="form-control"><input type="text" class="form-input" id="inp-desc" placeholder="请输入活动说明"></div></div>
+                    <div class="form-group"><div class="form-label">温馨提示：</div><div class="form-control"><input type="text" class="form-input" placeholder="请输入温馨提示语"></div></div>
+                    <div class="form-group"><div class="form-label"><span>*</span>奖品剩余展示：</div><div class="form-control radio-group"><label><input type="radio" name="prize_show" checked> 关闭</label><label><input type="radio" name="prize_show"> 开启</label></div></div>
+                    <div class="form-group"><div class="form-label"><span>*</span>客户参与展示：</div><div class="form-control radio-group"><label><input type="radio" name="cust_show" checked> 关闭</label><label><input type="radio" name="cust_show"> 开启</label></div></div>
+                    <div class="form-group"><div class="form-label"><span>*</span>开奖时间：</div><div class="form-control radio-group"><label><input type="radio" name="draw_time" checked> 不限</label><label><input type="radio" name="draw_time"> 限制</label></div></div>
+                    <div class="form-group"><div class="form-label">海报图片：</div><div class="form-control"><div class="upload-box" id="poster-upload">+</div><div class="upload-tip">海报图片用于活动分享，建议分辨率大小：750*1334，图片格式支持png、jpg，最多3张图片</div></div></div>
+                </div>
+
+                <!-- Tab 2：规则配置 -->
+                <div class="tab-pane" id="pane-1">
+                    <div class="section-title">游戏规则</div>
+                    <div class="form-group"><div class="form-label"><span>*</span>领奖次数清零：</div><div class="form-control radio-group"><label><input type="radio" name="reset" checked> 关闭</label><label><input type="radio" name="reset"> 开启</label></div></div>
+                    <div class="form-group"><div class="form-label"><span>*</span>每日领奖上限：</div><div class="form-control radio-group"><label><input type="radio" name="daily" checked> 不限</label><label><input type="radio" name="daily"> 限制</label></div></div>
+                    <div class="section-title">客群规则</div>
+                    <div class="form-group"><div class="form-label">客群标签：</div><div class="form-control radio-group"><span style="background:#e6f7ff; color:#1890ff; padding:4px 8px; border-radius:4px; font-size:12px;">二级用户客群 ×</span><button class="btn" style="padding:4px 8px; font-size:12px;">添加客群</button></div></div>
+                    <div class="form-group"><div class="form-label">白名单：</div><div class="form-control"><button class="btn" style="padding:4px 8px; font-size:12px;">添加白名单</button></div></div>
+                    <div class="form-group"><div class="form-label"><span>*</span>可参与客户描述：</div><div class="form-control"><input type="text" class="form-input" id="inp-crowd-desc" placeholder="请输入客群描述"></div></div>
+                    <div class="form-group"><div class="form-label">未达标时补充提示：</div><div class="form-control"><input type="text" class="form-input" placeholder="请输入未达标时补充提示信息"></div></div>
+                    <div class="form-group"><div class="form-label"><span>*</span>活动展示规则：</div><div class="form-control radio-group"><label><input type="radio" name="show_rule" checked> 免登录所有用户可见</label><label><input type="radio" name="show_rule"> 最后仅所选客群或白名单用户可见</label></div></div>
+                    <div class="form-group"><div class="form-label"><span>*</span>活动详情查看规则：</div><div class="form-control radio-group"><label><input type="radio" name="detail_rule" checked> 免登录可查看</label><label><input type="radio" name="detail_rule"> 登录后可查看</label></div></div>
+                </div>
+
+                <!-- Tab 3：奖品设置 -->
+                <div class="tab-pane" id="pane-2">
+                    <div class="section-title">配置奖品信息</div>
+                    <div class="form-group"><div class="form-label">规则描述：</div><div class="form-control"><input type="text" class="form-input" value="跳转链接"></div></div>
+                    
+                    <div id="prize-list-container">
+                        <div class="section-title">奖项设置</div>
+                        <div class="form-group"><div class="form-label"><span>*</span>奖项名称：</div><div class="form-control"><input type="text" class="form-input" id="inp-prize-name" placeholder="请输入奖项名称"></div></div>
+                        <div class="form-group"><div class="form-label"><span>*</span>领取个数：</div><div class="form-control radio-group" style="font-size:13px;">客户可从以上奖品中，任选 <input type="text" class="rule-input" value="0"> / 2 个领取</div></div>
+                        <div class="form-group"><div class="form-label"><span>*</span>商品名称：</div><div class="form-control"><input type="text" class="form-input" id="inp-goods-name" placeholder="请输入商品名称"></div></div>
+                        <div class="form-group"><div class="form-label"><span>*</span>奖品类型：</div><div class="form-control radio-group" style="font-size:12px; gap:10px;"><label><input type="radio" name="ptype"> 积分</label><label><input type="radio" name="ptype"> 红包商品</label><label><input type="radio" name="ptype"> 银联优惠券</label><label><input type="radio" name="ptype" checked> 立减金</label><label><input type="radio" name="ptype"> 实物</label></div></div>
+                        <div class="form-group"><div class="form-label"><span>*</span>关联权益：</div><div class="form-control"><input type="text" class="form-input" id="inp-equity-name" placeholder="请输入关联权益"></div></div>
+                        <div class="form-group"><div class="form-label"><span>*</span>发放数量：</div><div class="form-control"><input type="text" class="form-input" value="1"></div></div>
+                        <div class="form-group"><div class="form-label"><span>*</span>当前奖项库存：</div><div class="form-control"><input type="text" class="form-input" value="297" disabled style="background:#f5f5f5;"></div></div>
+                        <div class="form-group"><div class="form-label"><span>*</span>活动奖品剩余总量预警：</div><div class="form-control radio-group"><label><input type="radio" name="warn" checked> 关闭</label><label><input type="radio" name="warn"> 开启</label></div></div>
+                    </div>
+                </div>
+
+                <!-- Tab 4：高级设置 -->
+                <div class="tab-pane" id="pane-3">
+                    <div class="section-title">推送与运营位</div>
+                    <div class="form-group"><div class="form-label"><span>*</span>达标消息通知：</div><div class="form-control radio-group"><label><input type="checkbox" checked> 关闭</label><label><input type="checkbox"> 短信</label><label><input type="checkbox"> 手机银行APP推送</label></div></div>
+                    <div class="form-group"><div class="form-label"><span>*</span>交易结果页展示：</div><div class="form-control radio-group"><label><input type="radio" name="result" checked> 关闭</label><label><input type="radio" name="result"> 弹窗</label></div></div>
+                    <div class="section-title">分享设置</div>
+                    <div class="form-group"><div class="form-label"><span>*</span>分享活动：</div><div class="form-control radio-group"><label><input type="radio" name="share_open" checked> 开启分享</label><label><input type="radio" name="share_open"> 关闭分享</label></div></div>
+                    <div class="form-group"><div class="form-label"><span>*</span>分享标题：</div><div class="form-control radio-group"><label><input type="radio" name="share_title" checked> 默认</label><label><input type="radio" name="share_title" id="share-title-custom"> 自定义</label><input type="text" class="form-input" id="inp-share-title" style="width:150px; margin-left:10px; display:none;" placeholder="输入标题"></div></div>
+                    <div class="form-group"><div class="form-label"><span>*</span>分享内容：</div><div class="form-control radio-group"><label><input type="radio" name="share_content" checked> 默认</label><label><input type="radio" name="share_content" id="share-content-custom"> 自定义</label><input type="text" class="form-input" id="inp-share-content" style="width:150px; margin-left:10px; display:none;" placeholder="输入内容"></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 导入及解析弹窗 -->
+    <div class="modal-overlay" id="import-modal">
+        <div class="modal-box">
+            <div class="modal-header"><span>📦 导入活动物料包</span><span style="cursor:pointer; color:#888;" onclick="closeModal()">✕</span></div>
+            <div class="modal-body">
+                <div id="upload-ui">
+                    <div class="upload-grid">
+                        <div class="upload-card" id="card-excel" onclick="uploadFile('excel')">
+                            <div class="upload-icon">📊</div>
+                            <div style="font-weight:bold; font-size:14px; color:#333;">点击上传 Excel</div>
+                            <div id="file-excel" style="color:var(--human-color); font-size:12px; margin-top:5px; font-weight:bold; display:none;">✅ 已选择：月月登录有礼.xlsx</div>
+                        </div>
+                        <div class="upload-card" id="card-ui" onclick="uploadFile('ui')">
+                            <div class="upload-icon">🖼️</div>
+                            <div style="font-weight:bold; font-size:14px; color:#333;">点击上传 UI 包</div>
+                            <div id="file-ui" style="color:var(--human-color); font-size:12px; margin-top:5px; font-weight:bold; display:none;">✅ 已选择：大转盘设计图.zip</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-ai" id="btn-start-parse" style="margin-top: 30px; padding: 12px 50px; border-radius: 20px; font-size: 15px; justify-content:center; opacity: 0.5; cursor: not-allowed; pointer-events: none;" onclick="startParsing()">请先上传两个文件</button>
+                </div>
+                <div class="loading-state" id="loading-ui">
+                    <div class="spinner"></div>
+                    <div style="font-weight:bold; color:var(--ai-color); margin-bottom:5px; font-size:16px;">✨ AI 正在解析并匹配...</div>
+                    <div style="color:var(--text-sub); font-size:13px;" id="loading-text">读取 Excel 业务规则...</div>
+                </div>
+                <div class="preview-state" id="preview-ui">
+                    <div style="color:var(--human-color); font-weight:bold; margin-bottom:15px; display:flex; align-items:center; gap:5px; font-size:15px;"><span style="font-size:20px;">✅</span> 解析及切图匹配成功！</div>
+                    <table class="preview-table">
+                        <tr><th>基本信息</th><td>月月登录有礼 | 快来抽奖吧！！</td></tr>
+                        <tr><th>奖品配置</th><td>8.88元、6.66元、0.88元、0.33元立减金</td></tr>
+                        <tr><th>切图匹配</th><td style="color:var(--primary); font-weight:bold;">已从 ZIP 包中解压并自动匹配至底层。</td></tr>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" onclick="closeModal()">取消</button>
+                <button class="btn-confirm" id="btn-confirm" onclick="applyData()">确认并一键完成配置</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 转盘奖品配置
+        const initialPrizes = [
+            { text: '待配置', icon: '?', isCry: false },
+            { text: '待配置', icon: '?', isCry: false },
+            { text: '待配置', icon: '?', isCry: false },
+            { text: '待配置', icon: '?', isCry: false },
+            { text: '待配置', icon: '?', isCry: false },
+            { text: '待配置', icon: '?', isCry: false }
+        ];
+        const parsedPrizes = [
+            { text: '8.88元立减金', icon: '微', isCry: false },
+            { text: '很遗憾', icon: '😭', isCry: true },
+            { text: '6.66元立减金', icon: '微', isCry: false },
+            { text: '0.33元立减金', icon: '微', isCry: false },
+            { text: '0.88元立减金', icon: '微', isCry: false },
+            { text: '谢谢参与', icon: '😭', isCry: true }
+        ];
+
+        function renderWheel(prizes) {
+            const container = document.getElementById('wheel-prizes');
+            container.innerHTML = prizes.map((p, i) => `
+                <div class="prize-item item-${i+1}">
+                    <div class="prize-content">
+                        <span class="prize-text">${p.text}</span>
+                        <div class="wx-icon ${p.isCry ? 'cry' : ''}">${p.icon}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        renderWheel(initialPrizes);
+
+        // 切换左侧视图
+        function switchView(index) {
+            document.querySelectorAll('.left-tab').forEach((tab, i) => {
+                tab.classList.toggle('active', i === index);
+            });
+            document.querySelectorAll('.h5-content').forEach((h5) => {
+                h5.classList.remove('active');
+            });
+            const views = ['view-wheel', 'view-rule', 'view-win', 'view-lose', 'view-share'];
+            document.getElementById(views[index]).classList.add('active');
+        }
+
+        // 切换右侧表单 Tab
+        function switchTab(index) {
+            document.querySelectorAll('.right-tab').forEach((tab, i) => {
+                tab.classList.toggle('active', i === index);
+            });
+            document.querySelectorAll('.tab-pane').forEach((pane, i) => {
+                pane.classList.toggle('active', i === index);
+            });
+        }
+
+        // 移动端：预览 / 配置 主切换
+        function switchMobileView(view) {
+            document.body.classList.toggle('view-config', view === 'config');
+            document.querySelectorAll('.ms-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.view === view);
+            });
+        }
+
+        document.getElementById('share-title-custom').addEventListener('change', function() {
+            document.getElementById('inp-share-title').style.display = this.checked ? 'block' : 'none';
+        });
+        document.getElementById('share-content-custom').addEventListener('change', function() {
+            document.getElementById('inp-share-content').style.display = this.checked ? 'block' : 'none';
+        });
+
+        let excelUploaded = false;
+        let uiUploaded = false;
+
+        function openImportModal() {
+            document.getElementById('import-modal').classList.add('active');
+            document.getElementById('upload-ui').style.display = 'block';
+            document.getElementById('loading-ui').style.display = 'none';
+            document.getElementById('preview-ui').style.display = 'none';
+            document.getElementById('btn-confirm').style.display = 'none';
+            excelUploaded = false;
+            uiUploaded = false;
+            
+            document.getElementById('card-excel').classList.remove('active');
+            document.getElementById('card-excel').querySelector('div:nth-child(2)').innerText = '点击上传 Excel';
+            document.getElementById('card-excel').querySelector('div:nth-child(2)').style.color = '#333';
+            document.getElementById('file-excel').style.display = 'none';
+            
+            document.getElementById('card-ui').classList.remove('active');
+            document.getElementById('card-ui').querySelector('div:nth-child(2)').innerText = '点击上传 UI 包';
+            document.getElementById('card-ui').querySelector('div:nth-child(2)').style.color = '#333';
+            document.getElementById('file-ui').style.display = 'none';
+            
+            const btn = document.getElementById('btn-start-parse');
+            btn.style.opacity = '0.5';
+            btn.style.cursor = 'not-allowed';
+            btn.style.pointerEvents = 'none';
+            btn.innerText = '请先上传两个文件';
+        }
+
+        function closeModal() {
+            document.getElementById('import-modal').classList.remove('active');
+        }
+
+        function uploadFile(type) {
+            if (type === 'excel') {
+                if(excelUploaded) return;
+                excelUploaded = true;
+                const card = document.getElementById('card-excel');
+                card.classList.add('active');
+                card.querySelector('div:nth-child(2)').style.display = 'none';
+                document.getElementById('file-excel').style.display = 'block';
+            } else {
+                if(uiUploaded) return;
+                uiUploaded = true;
+                const card = document.getElementById('card-ui');
+                card.classList.add('active');
+                card.querySelector('div:nth-child(2)').style.display = 'none';
+                document.getElementById('file-ui').style.display = 'block';
+            }
+            
+            if (excelUploaded && uiUploaded) {
+                const btn = document.getElementById('btn-start-parse');
+                btn.style.opacity = '1';
+                btn.style.cursor = 'pointer';
+                btn.style.pointerEvents = 'auto';
+                btn.innerText = '开始解析物料';
+            }
+        }
+
+        function startParsing() {
+            document.getElementById('upload-ui').style.display = 'none';
+            document.getElementById('loading-ui').style.display = 'flex';
+
+            setTimeout(() => { document.getElementById('loading-text').innerText = "读取 Excel 业务规则及奖品配置..."; }, 800);
+            setTimeout(() => { document.getElementById('loading-text').innerText = "解压切图包并识别图片命名规则..."; }, 1600);
+            setTimeout(() => { document.getElementById('loading-text').innerText = "将切图自动分配至系统对应槽位..."; }, 2400);
+            setTimeout(() => { document.getElementById('loading-text').innerText = "映射业务规则并自动填充表单..."; }, 3200);
+
+            setTimeout(() => {
+                document.getElementById('loading-ui').style.display = 'none';
+                document.getElementById('preview-ui').style.display = 'block';
+                document.getElementById('btn-confirm').style.display = 'inline-block';
+            }, 4000);
+        }
+
+        function applyData() {
+            closeModal();
+
+            // 1. 右侧基本信息填充
+            const fillVal = (id, val) => {
+                const el = document.getElementById(id);
+                if(el) { el.value = val; el.classList.add('ai-flash'); }
+            };
+            fillVal('inp-name', '月月登录有礼');
+            fillVal('inp-subname', '快来抽奖吧！！');
+            fillVal('inp-crowd', '近30天未登录手机银行用户');
+            fillVal('inp-desc', '活动期间，符合条件的客户登录手机银行即可参与抽奖。');
+            document.getElementById('poster-upload').innerHTML = '<span style="font-size:12px; color:var(--human-color);">✅ 已生成</span>';
+            document.getElementById('poster-upload').style.borderColor = 'var(--human-color)';
+            fillVal('inp-crowd-desc', '仅限目标唤醒客群参与，需登录状态');
+            document.getElementById('share-title-custom').checked = true;
+            document.getElementById('inp-share-title').style.display = 'block';
+            fillVal('inp-share-title', '月月登录有礼，最高10元立减金等您拿！');
+            document.getElementById('share-content-custom').checked = true;
+            document.getElementById('inp-share-content').style.display = 'block';
+            fillVal('inp-share-content', '登录手机银行，参与幸运大转盘！');
+
+            // 2. 右侧奖品设置动态生成
+            const prizeList = [
+                { name: '一等奖', item: '8.88元立减金', num: '1000' },
+                { name: '二等奖', item: '6.66元立减金', num: '2000' },
+                { name: '三等奖', item: '0.88元立减金', num: '5000' },
+                { name: '四等奖', item: '0.33元立减金', num: '10000' }
+            ];
+            
+            let prizeHtml = `<div class="section-title">奖项设置 (共 ${prizeList.length} 项)</div>`;
+            
+            prizeList.forEach((p, index) => {
+                prizeHtml += `
+                    <div class="dynamic-prize-item ai-flash">
+                        <div style="font-weight:bold; color:var(--primary); margin-bottom:10px;">奖项 ${index + 1}</div>
+                        <div class="form-group"><div class="form-label"><span>*</span>奖项名称：</div><div class="form-control"><input type="text" class="form-input" value="${p.name}"></div></div>
+                        <div class="form-group"><div class="form-label"><span>*</span>领取个数：</div><div class="form-control radio-group" style="font-size:13px;">客户可从以上奖品中，任选 <input type="text" class="rule-input" value="0"> / 2 个领取</div></div>
+                        <div class="form-group"><div class="form-label"><span>*</span>商品名称：</div><div class="form-control"><input type="text" class="form-input" value="${p.item}"></div></div>
+                        <div class="form-group"><div class="form-label"><span>*</span>奖品类型：</div><div class="form-control radio-group" style="font-size:12px; gap:10px;">
+                            <label><input type="radio" name="ptype_${index}"> 积分</label>
+                            <label><input type="radio" name="ptype_${index}"> 红包商品</label>
+                            <label><input type="radio" name="ptype_${index}"> 银联优惠券</label>
+                            <label><input type="radio" name="ptype_${index}" checked> 立减金</label>
+                            <label><input type="radio" name="ptype_${index}"> 实物</label>
+                        </div></div>
+                        <div class="form-group"><div class="form-label"><span>*</span>关联权益：</div><div class="form-control"><input type="text" class="form-input" value="${p.item}权益包"></div></div>
+                        <div class="form-group"><div class="form-label"><span>*</span>发放数量：</div><div class="form-control"><input type="text" class="form-input" value="${p.num}"></div></div>
+                        <div class="form-group"><div class="form-label"><span>*</span>当前奖项库存：</div><div class="form-control"><input type="text" class="form-input" value="1000" disabled style="background:#f5f5f5;"></div></div>
+                        <div class="form-group"><div class="form-label"><span>*</span>活动奖品剩余总量预警：</div><div class="form-control radio-group"><label><input type="radio" name="warn_${index}" checked> 关闭</label><label><input type="radio" name="warn_${index}"> 开启</label></div></div>
+                    </div>
+                `;
+            });
+            document.getElementById('prize-list-container').innerHTML = prizeHtml;
+
+            // 3. 中间手机壳：黑白变彩色
+            const h5Content = document.getElementById('view-wheel');
+            h5Content.classList.remove('unparsed');
+            h5Content.classList.add('parsed'); 
+            
+            // 4. 更新手机文案
+            document.getElementById('pv-nav-title').innerText = '月月登录有礼';
+            document.getElementById('pv-main-title').innerHTML = '月月登录<span>有礼</span>';
+            document.getElementById('pv-sub-title').innerText = '快来抽奖吧！！';
+
+            // 5. 更新转盘奖品
+            renderWheel(parsedPrizes);
+
+            // 确保左侧停留在"活动页面"
+            switchView(0);
+        }
+    </script>
 </body>
 </html>
